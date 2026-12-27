@@ -1,0 +1,72 @@
+{
+    "elements": [
+        {
+            "type": "SelectInstance",
+            "name": "SourceID",
+            "caption": "Shelly XT1 · Neo Smart Water Valve"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "Address",
+            "caption": "Lokale IPv4-Adresse des Ventils"
+        },
+        {
+            "type": "CheckBox",
+            "name": "Control",
+            "caption": "Manuelle Bedienung mit Sicherheitsabfrage zulassen"
+        },
+        {
+            "type": "Label",
+            "caption": "Darstellung: Das aktive Symcon-Design wird automatisch übernommen."
+        },
+        {
+            "type": "CheckBox",
+            "name": "UsePicture",
+            "caption": "Eigenes Bild statt der Hintergrundfarbe verwenden"
+        },
+        {
+            "type": "SelectMedia",
+            "name": "Picture",
+            "caption": "Bild aus dem Medienbaum (JPEG, PNG, WebP)"
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "Opacity",
+            "caption": "Bilddeckkraft (%)",
+            "minimum": 0,
+            "maximum": 100
+        },
+        {
+            "type": "Label",
+            "caption": "Nur nach Prüfung einschalten. Ein aktiver Wasseralarm schliesst das Ventil ohne Rückfrage, auch bei Neustart. Kein automatisches Öffnen."
+        },
+        {
+            "type": "CheckBox",
+            "name": "AutoClose",
+            "caption": "Bei Wasseralarm automatisch schliessen"
+        },
+        {
+            "type": "List",
+            "name": "FloodSensors",
+            "caption": "Shelly Flood · nur Wasseralarm (flood_0_alarm) auswählen",
+            "rowCount": 4,
+            "add": true,
+            "delete": true,
+            "columns": [
+                {
+                    "caption": "Alarmvariable",
+                    "name": "AlarmID",
+                    "width": "auto",
+                    "add": 0,
+                    "edit": {
+                        "type": "SelectVariable"
+                    }
+                }
+            ]
+        },
+        {
+            "type": "Label",
+            "caption": "Automatik aus = nur Handbetrieb mit Rückfrage. Aktivierte Melder werden bei Änderungen und alle 15 Sekunden geprüft. Die Melder brauchen eine funktionierende Verbindung zu Symcon."
+        }
+    ]
+}

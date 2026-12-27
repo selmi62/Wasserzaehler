@@ -1,0 +1,123 @@
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body,html{margin:0;width:100%;height:100%}
+#water{border:1px solid #42678e;container-type:size;position:relative;width:100%;height:100%;background:#102039;color:white;font:14px/1.16 system-ui;overflow:auto;border-radius:3px}
+#water:before{content:"";position:absolute;inset:0;background:center/cover url("__IMAGE__");opacity:__OPACITY__;pointer-events:none}
+.panel{position:relative;padding:5px;min-height:100%;display:flex;flex-direction:column;gap:4px;background:linear-gradient(105deg,#091526b0,#10203912 85%)}
+h2{font-size:clamp(16px,8cqmin,28px);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;margin-top:4px;text-shadow:0 1px 3px #091526;font-size:clamp(12px,5.7cqmin,18px)}#online{background:#091526cb;color:#fff;padding:3px 6px;border-radius:3px}#online.off{color:#ffcf89}#stamp{font-size:clamp(12px,5.7cqmin,18px);text-shadow:0 1px 3px #091526}
+.grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.grid .metric{background:linear-gradient(90deg,#09152680,#09152625);border:0;text-align:left;min-width:0;text-shadow:0 1px 2px #091526,0 0 4px #091526,0 0 8px #091526;padding:3px 1.6cqw;display:flex;flex-direction:column;justify-content:center;color:#e1edff;font-weight:550;font-size:clamp(13px,6cqmin,20px)}
+.grid b{font-weight:650;font-size:clamp(14px,min(7.65cqmin,5.7cqw),32px);overflow-wrap:anywhere;letter-spacing:-.03em;color:white}
+button{touch-action:manipulation;border-radius:3px;background:#142b48;color:white;border:1px solid #4a90e2;font:600 clamp(14px,6.3cqmin,20px) system-ui;min-height:40px;cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+#ask{display:flex;align-items:center;justify-content:space-around;gap:4px;padding:2px 4px;flex-wrap:wrap}
+#act{color:#b4c9e5}
+#dialog{position:absolute;inset:0;z-index:3;min-height:100%;background:#091526fa;padding:7px;display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;gap:7px;text-align:center;overflow:auto}
+#dialog[hidden]{display:none}
+#question{font-size:clamp(16px,8cqmin,26px)}
+#yes{background:#b4c9e5;color:#091526}
+#no{order:3}
+@container (min-aspect-ratio:1.65) and (min-width:480px){.panel{display:grid;grid-template-columns:41% minmax(0,1fr);grid-template-rows:1fr auto;align-items:center}.grid{grid-column:2;grid-row:1/3;align-self:stretch}#ask{min-height:54px}}
+
+.metric span{display:flex;gap:4px;align-items:center;justify-content:space-between;width:100%}
+.metric svg{width:clamp(19px,5.8cqmin,26px);color:#d3eaff;flex:none}
+.metric:hover,.metric:focus-visible{box-shadow:inset 0 0 0 1px #4a90e2}
+#ask{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(4px,2cqw,10px);min-height:clamp(57px,20cqh,95px);padding:5px 2cqw;text-align:left;background:linear-gradient(110deg,#142b48,#091526);border:1px solid #4a90e2}
+#ask svg{width:clamp(24px,10cqmin,50px);color:#7fbeff}
+.valve{display:flex;flex-direction:column;gap:2px;font-size:clamp(15px,5.25cqmin,25px);line-height:1.15}
+#guard{color:#b4c9e5;font:500 clamp(12px,3.4cqmin,16px)/1.2 system-ui}
+#act{padding:9px 2cqw;background:#215b9c;border-radius:3px;color:white;font-size:clamp(13px,4.3cqmin,20px);text-align:center}
+#act:empty{display:none}
+#ask:disabled{opacity:1}#ask:disabled #act{background:#142b48;color:#ffd796}
+#ask.alarm,#ask.alarm #guard{color:#ffd796;border-color:#ffd796}
+#dialog{position:fixed}
+@container(min-width:480px) and (min-aspect-ratio:1.65){#ask{grid-column:1/-1;grid-row:2}.grid{grid-row:1}.head{padding-left:1cqw}}
+@container(max-width:310px){.grid .metric{padding:2px 4px}.metric span{font-size:12px}.metric svg{width:16px}#ask{padding:4px;gap:4px}#act{padding:7px 4px}.valve{font-size:14px}}
+
+#water{--card:var(--card-color,#142B48);--ink:var(--content-color,#fff);--accent:var(--accent-color,#4A90E2);--on:var(--on-accent-color,#091526);--tint:color-mix(in srgb,var(--ink) 7%,var(--card))}
+#water.theme{background:var(--card);color:var(--ink)}
+.theme .panel,.theme:before{background:none!important}
+.theme .meta,.theme #stamp,.theme .metric{text-shadow:none}
+.theme #online,.theme .metric{background:var(--tint);color:var(--ink)}
+.theme .metric b,.theme .metric svg{color:inherit}
+#water #ask,#water #dialog,#water #no{background:var(--card);color:var(--ink);border-color:var(--accent)}
+#water #ask svg{color:var(--accent)}
+#water #guard{color:var(--ink)}
+#water #yes,#water #act{background:var(--accent);color:var(--on)}
+#water #ask:disabled #act{background:var(--tint);color:var(--ink)}
+#water #ask.alarm,#water #ask.alarm #guard,#water #online.off{background:var(--error-color,#922b2b);color:var(--on-error-color,white)}
+.photo .head{background:#091526a8;padding:4px;border-radius:3px}
+.photo .metric{background:#09152699}
+</style>
+<div id="water" class="__MODE__"><div class="panel">
+<div class="head"><h2>💧 Wasserzähler</h2><div class="meta"><span id="online">Shelly · unbekannt</span><span id="stamp"></span></div></div>
+<div class="grid"><button type="button" class="metric" data-var="0" title="Durchfluss · Verlauf" aria-label="Durchfluss · Verlauf öffnen"><span>Durchfluss<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg></span><b>–</b></button><button type="button" class="metric" data-var="0" title="Druck · Verlauf" aria-label="Druck · Verlauf öffnen"><span>Druck<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg></span><b>–</b></button><button type="button" class="metric" data-var="0" title="Temperatur · Verlauf" aria-label="Temperatur · Verlauf öffnen"><span>Temperatur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg></span><b>–</b></button><button type="button" class="metric" data-var="0" title="Zählerstand · Verlauf" aria-label="Zählerstand · Verlauf öffnen"><span>Zählerstand<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg></span><b>–</b></button></div>
+<button id="ask" disabled><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7h24M24 7v15M4 18v23M44 18v23M5 21l38 17V21L5 38Z"/><circle cx="24" cy="29.5" r="5" fill="#091526"/></svg><span class="valve"><span id="position">Ventil unbekannt</span><small id="guard">Automatik aus</small></span><span id="act"></span></button>
+</div>
+<div id="dialog" role="alertdialog" aria-modal="true" aria-labelledby="question" hidden>
+<strong id="question"></strong><button id="no">Abbrechen</button><button id="yes" disabled></button>
+</div></div>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+let state=null,pending='',token='',busy=false,last=0,expiry,unlock,reset;
+function send(id,v){try{requestAction(id,v)}catch(e){stop();show(null,'Verbindung prüfen')}}
+function stop(){
+ clearTimeout(expiry);clearTimeout(unlock);clearTimeout(reset);
+ pending=token='';busy=false;el('dialog').hidden=true;el('yes').disabled=true;el('ask').disabled=state===null;
+}
+function cancel(){const t=token;stop();if(t)send('Cancel',t)}
+function show(v,msg){
+ state=v;el('position').textContent=v===null?'Ventil unbekannt':'Ventil '+(v?'offen':'geschlossen');
+ el('act').textContent=msg||(v===null?'':v?'Schliessen …':'Öffnen …');
+ el('ask').disabled=busy||v===null||!!msg;
+}
+function handleMessage(data){
+ const d=JSON.parse(data);
+ last=Date.now();
+ document.querySelectorAll('.grid b').forEach((b,i)=>{
+  b.parentElement.dataset.var=d.ids[i]||0;
+  b.parentElement.disabled=!d.ids[i];
+  const val=d.values[i]||'–';
+  const kpa=i===1 && val.trim().match(/^([0-9]+(?:[.,][0-9]+)?)\s*kPa$/i);
+  b.textContent=kpa ? (Number(kpa[1].replace(',','.'))/100).toFixed(2).replace('.',',')+' bar' : val;
+ });
+ el('stamp').textContent=d.stamp;
+ el('guard').textContent=d.guard||'Automatik aus';
+ el('ask').classList.toggle('alarm',!!d.alarm);
+ el('online').textContent='Shelly · '+(d.online===true?'Online':d.online===false?'Offline':'unbekannt');
+ el('online').className=d.online===true?'':'off';
+ if(d.state!==state||d.notice)stop();
+ show(d.state,d.alarm?(d.state===false?'Öffnen gesperrt':d.state===true?'Noch offen':'Stellung prüfen'):d.notice);
+ if(!d.control){el('ask').disabled=true;if(!d.alarm)el('act').textContent='Nur Anzeige'}
+ if(d.ask&&d.ask===pending&&d.token&&state!==null){
+  token=d.token;pending='';el('dialog').hidden=false;
+  el('question').textContent='Wasserzufuhr wirklich '+(state?'schliessen?':'öffnen?');
+  el('yes').textContent=state?'Ja, Wasser abstellen':'Ja, Wasser öffnen';
+  el('no').focus({preventScroll:true});
+  clearTimeout(reset);unlock=setTimeout(()=>el('yes').disabled=false,1300);
+  expiry=setTimeout(cancel,16000);
+ }
+}
+document.querySelectorAll('.metric').forEach(btn=>btn.onclick=()=>{
+ if(busy||!Number(btn.dataset.var))return;
+ try{openObject(Number(btn.dataset.var))}catch(e){el('stamp').textContent='Verlauf nicht verfügbar'}
+});
+el('ask').onclick=()=>{
+ if(busy||state===null||Date.now()-last>35000)return;
+ busy=true;el('ask').disabled=true;
+ pending=(state?'close:':'open:')+Date.now().toString()+Math.random().toString(36).slice(2);
+ reset=setTimeout(cancel,6000);send('Ask',pending);
+};
+el('no').onclick=cancel;
+el('yes').onclick=()=>{
+ if(!token||el('yes').disabled||document.hidden)return;
+ const t=token;stop();busy=true;show(null,'Prüfe Stellung …');send('Confirm',t);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cancel()});
+setInterval(()=>{if(Date.now()-last>35000){el('online').textContent='Shelly · unbekannt';stop();show(null,'Keine Verbindung')}},2000);
+window.handleMessage=handleMessage;
+})();
+</script>

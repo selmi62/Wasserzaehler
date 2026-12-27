@@ -1,0 +1,14 @@
+{
+    "id": "{865866D0-FA62-48A6-9328-3350B1615228}",
+    "name": "HausWasserVentil",
+    "type": 3,
+    "vendor": "selmi62",
+    "aliases": [
+        "Wasserzähler mit Ventil · Shelly Neo"
+    ],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "HHWV",
+    "url": "https://github.com/selmi62/Wasserzaehler"
+}
